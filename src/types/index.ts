@@ -68,6 +68,7 @@ export interface ImpostorConfig {
   deckId: string;
   impostorCount: 1 | 2;
   showCategoryToImpostor: boolean;
+  debateSeconds: number; // 180 (3m), 300 (5m), 0 (Ilimitado)
 }
 
 export interface ImpostorMatch {

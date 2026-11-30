@@ -1,8 +1,18 @@
-import { Check, Layers, MessageCircle, Play, Shuffle, Sparkles, User } from 'lucide-react';
+import {
+  Check,
+  Flame,
+  Layers,
+  MessageCircle,
+  Play,
+  RefreshCw,
+  Shuffle,
+  Sparkles,
+  Timer,
+  User,
+} from 'lucide-react';
 import { MIXED_WORD_DECK_ID, WORD_DECKS } from '../../data/decks';
 import { KiyumiMode } from '../../types';
 import { sound } from '../../lib/audio';
-import { GameIntroBanner } from '../ui/GameIntroBanner';
 
 interface KiyumiSetupProps {
   mode: KiyumiMode;
@@ -26,78 +36,121 @@ export function KiyumiSetup({
   onStart,
 }: KiyumiSetupProps) {
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-70px)] w-full max-w-[440px] flex-col justify-between px-4 pb-32 pt-4">
-      <div className="space-y-4">
-        {/* Instrução do Modo Roda na tela inicial do Kiyumi */}
-        <GameIntroBanner
-          badge="Modo Roda · Como Jogar Kiyumi"
-          summary="1 celular na mão em rondas de 30s: acertou soma +1 e reinicia o tempo!"
-          steps={[
-            'Modo Mímica / Palco: 1 jogador vê a palavra em segredo e representa em pé com gestos.',
-            'Modo Descreve: explica por voz sem dizer nenhuma palavra escrita no ecrã.',
-            'Acertou (+1) reinicia os 30s; Passou mantém a contagem. 0 acertos = -1 ponto.',
-          ]}
-        />
+    <div className="mx-auto flex min-h-[calc(100dvh-68px)] w-full max-w-[440px] flex-col justify-between px-4 pb-36 pt-3">
+      <div className="space-y-5">
+        {/* Game Identity Hero Banner (Electric Social Arcade) */}
+        <section className="relative overflow-hidden rounded-[2rem] bg-[#171C25] shadow-xl">
+          <div className="relative h-44 w-full">
+            <img
+              src="/game-kiyumi.jpg"
+              alt="Kiyumi — Mímica & Descreve"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#171C25] via-[#171C25]/55 to-transparent" />
+
+            <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#070B14]/85 px-2.5 py-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-[#F8FAFC] backdrop-blur-md">
+                <Flame className="h-3.5 w-3.5 text-[#FF6B35]" />
+                Mímica &amp; Voz
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#070B14]/85 px-2.5 py-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-[#19D8F2] backdrop-blur-md">
+                <Timer className="h-3 w-3" />
+                30s · Reinicia
+              </span>
+            </div>
+
+            <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+              <div>
+                <span className="font-display block text-[10px] font-extrabold uppercase tracking-widest text-[#00FFA3]">
+                  Modo Passe &amp; Jogue
+                </span>
+                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#F8FAFC]">
+                  Kiyumi
+                </h2>
+              </div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1B2029]/90 text-[#FF6B35] shadow-md">
+                <Sparkles className="h-5 w-5" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Apenas 1 Celular na Roda Callout */}
+        <div className="flex items-start gap-3 rounded-2xl bg-[#1B2029] p-3.5 shadow-sm">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00F5D4]/15 text-[#00F5D4]">
+            <RefreshCw className="h-4 w-4" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-xs font-extrabold text-[#F8FAFC]">
+              Apenas 1 Celular · Ritmo 30s
+            </p>
+            <p className="mt-0.5 text-xs leading-snug text-[#94A3B8]">
+              <strong className="text-[#00F5D4]">Acertou:</strong> +1 ponto e reinicia os 30s!{' '}
+              <strong className="text-[#FF6B35]">Passou:</strong> tempo continua (0 acertos = -1
+              pt).
+            </p>
+          </div>
+        </div>
 
         {/* Session stats pill if played before */}
         {roundCount > 0 && (
-          <div className="glass-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border-[#00F5D4]/25 px-4 py-2.5 text-xs">
-            <span className="font-semibold text-[#F8FAFC]/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#171C25] px-4 py-2.5 text-xs shadow-sm">
+            <span className="font-semibold text-[#B9CAC4]">
               Rondas: <strong className="text-[#19D8F2]">{roundCount}</strong>
             </span>
-            <span className="font-semibold text-[#F8FAFC]/80">
+            <span className="font-semibold text-[#B9CAC4]">
               Total:{' '}
               <strong className={totalPoints < 0 ? 'text-[#FF6B35]' : 'text-[#00F5D4]'}>
                 {totalPoints > 0 ? `+${totalPoints}` : totalPoints} pts
               </strong>
             </span>
-            <span className="font-semibold text-[#F8FAFC]/80">
-              Recorde: <strong className="text-[#00F5D4]">{bestScore}</strong>
+            <span className="font-semibold text-[#B9CAC4]">
+              Recorde: <strong className="text-[#00FFA3]">{bestScore}</strong>
             </span>
           </div>
         )}
 
-        {/* Mode Selector: Modo Mímica / Palco & Modo Descreve (both Vertical) */}
-        <section className="space-y-2.5">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#19D8F2]">
-              1. Escolhe o Modo
+        {/* Mode Selector (Surface Shift Container) */}
+        <section className="rounded-2xl bg-[#171C25] p-3.5 shadow-sm">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="font-display text-xs font-extrabold text-[#F8FAFC]">
+              1. Estilo da Ronda
             </span>
-            <span className="rounded-full bg-[#FF6B35]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FF6B35]">
-              30s · Reinicia ao acertar
+            <span className="rounded-full bg-[#FF6B35]/15 px-2.5 py-0.5 font-display text-[10px] font-extrabold uppercase text-[#FF6B35]">
+              Vertical
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => {
                 sound.tap();
                 onSelectMode('mimica');
               }}
-              className={`flex flex-col items-start rounded-3xl border-2 bg-[#0F172A] p-4 text-left transition active:scale-[0.98] ${
+              className={`flex flex-col items-start rounded-2xl p-3.5 text-left transition active:scale-[0.98] ${
                 mode === 'mimica'
-                  ? 'border-[#00F5D4] shadow-[0_0_20px_rgba(0,229,196,0.16)]'
-                  : 'border-[#F8FAFC]/10 hover:border-[#19D8F2]/40'
+                  ? 'bg-[#31353F] ring-1 ring-[#00F5D4]/60'
+                  : 'bg-[#1B2029] hover:bg-[#262A34]'
               }`}
             >
               <div className="flex w-full items-center justify-between">
                 <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
+                  className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                     mode === 'mimica'
                       ? 'bg-[#00F5D4] text-[#070B14]'
                       : 'bg-[#070B14] text-[#19D8F2]'
                   }`}
                 >
-                  <User className="h-5 w-5" />
+                  <User className="h-4 w-4" />
                 </span>
-                {mode === 'mimica' && <Check className="h-5 w-5 text-[#00F5D4]" />}
+                {mode === 'mimica' && <Check className="h-4 w-4 text-[#00F5D4]" />}
               </div>
-              <h3 className="font-display mt-3 text-base font-extrabold text-[#F8FAFC]">
+              <h3 className="font-display mt-2.5 text-sm font-extrabold text-[#F8FAFC]">
                 Mímica / Palco
               </h3>
-              <p className="mt-1 text-xs leading-snug text-[#F8FAFC]/70">
-                1 jogador vê a palavra em segredo e atua com gestos para o grupo adivinhar.
+              <p className="mt-1 text-[11px] leading-snug text-[#94A3B8]">
+                1 jogador vê em segredo e atua com gestos.
               </p>
             </button>
 
@@ -107,49 +160,61 @@ export function KiyumiSetup({
                 sound.tap();
                 onSelectMode('descreve');
               }}
-              className={`flex flex-col items-start rounded-3xl border-2 bg-[#0F172A] p-4 text-left transition active:scale-[0.98] ${
+              className={`flex flex-col items-start rounded-2xl p-3.5 text-left transition active:scale-[0.98] ${
                 mode === 'descreve'
-                  ? 'border-[#00F5D4] shadow-[0_0_20px_rgba(0,229,196,0.16)]'
-                  : 'border-[#F8FAFC]/10 hover:border-[#19D8F2]/40'
+                  ? 'bg-[#31353F] ring-1 ring-[#00F5D4]/60'
+                  : 'bg-[#1B2029] hover:bg-[#262A34]'
               }`}
             >
               <div className="flex w-full items-center justify-between">
                 <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
+                  className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                     mode === 'descreve'
                       ? 'bg-[#00F5D4] text-[#070B14]'
                       : 'bg-[#070B14] text-[#FF6B35]'
                   }`}
                 >
-                  <MessageCircle className="h-5 w-5" />
+                  <MessageCircle className="h-4 w-4" />
                 </span>
-                {mode === 'descreve' && <Check className="h-5 w-5 text-[#00F5D4]" />}
+                {mode === 'descreve' && <Check className="h-4 w-4 text-[#00F5D4]" />}
               </div>
-              <h3 className="font-display mt-3 text-base font-extrabold text-[#F8FAFC]">
+              <h3 className="font-display mt-2.5 text-sm font-extrabold text-[#F8FAFC]">
                 Modo Descreve
               </h3>
-              <p className="mt-1 text-xs leading-snug text-[#F8FAFC]/70">
-                Explica a palavra por voz sem dizer nenhuma palavra escrita no ecrã.
+              <p className="mt-1 text-[11px] leading-snug text-[#94A3B8]">
+                Explica por voz sem dizer palavras do ecrã.
               </p>
             </button>
           </div>
-
-          <p className="rounded-2xl border border-[#F8FAFC]/10 bg-[#0F172A]/70 px-3.5 py-2 text-[11px] font-medium text-[#F8FAFC]/75">
-            <strong className="text-[#00F5D4]">Acertou:</strong> +1 ponto e reinicia os 30s ·{' '}
-            <strong className="text-[#FF6B35]">Passou:</strong> tempo continua (0 acertos = -1 pt).
-          </p>
         </section>
 
         {/* Cultural Deck Selector */}
-        <section className="space-y-2.5">
-          <div className="flex items-center gap-2 px-1">
-            <Layers className="h-4 w-4 text-[#00F5D4]" />
-            <span className="text-xs font-bold uppercase tracking-widest text-[#19D8F2]">
-              2. Baralho Moçambicano
-            </span>
+        <section className="rounded-2xl bg-[#171C25] p-3.5 shadow-sm">
+          <div className="mb-3 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Layers className="h-4 w-4 text-[#00F5D4]" />
+              <span className="font-display text-xs font-extrabold text-[#F8FAFC]">
+                2. Baralho Moçambicano
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                sound.tap();
+                onSelectDeck(MIXED_WORD_DECK_ID);
+              }}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-display text-[10px] font-extrabold uppercase transition ${
+                deckId === MIXED_WORD_DECK_ID
+                  ? 'bg-[#FF6B35] text-[#070B14]'
+                  : 'bg-[#1B2029] text-[#FF6B35]'
+              }`}
+            >
+              <Shuffle className="h-3 w-3" />
+              Mistura (80)
+            </button>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="grid grid-cols-2 gap-2">
             {WORD_DECKS.map((deck) => {
               const selected = deckId === deck.id;
               return (
@@ -160,99 +225,42 @@ export function KiyumiSetup({
                     sound.tap();
                     onSelectDeck(deck.id);
                   }}
-                  className={`w-full rounded-2xl border-2 bg-[#0F172A] p-3.5 text-left transition active:scale-[0.99] ${
+                  className={`flex min-h-[60px] flex-col justify-between rounded-2xl p-3 text-left transition active:scale-[0.98] ${
                     selected
-                      ? 'border-[#00F5D4] shadow-[0_0_18px_rgba(0,229,196,0.14)]'
-                      : 'border-[#F8FAFC]/10 hover:border-[#19D8F2]/35'
+                      ? 'bg-[#31353F] text-[#00F5D4] ring-1 ring-[#00F5D4]/60'
+                      : 'bg-[#1B2029] text-[#F8FAFC] hover:bg-[#262A34]'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h4 className="font-display text-base font-extrabold text-[#F8FAFC]">
-                          {deck.name}
-                        </h4>
-                        <span className="rounded-full bg-[#070B14] px-2 py-0.5 text-[10px] font-bold text-[#19D8F2]">
-                          {deck.words.length} palavras
-                        </span>
-                      </div>
-                      <p className="mt-0.5 truncate text-xs text-[#F8FAFC]/65">
-                        Ex.: {deck.words.slice(0, 3).join(' · ')}
-                      </p>
-                    </div>
-                    <span
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                        selected
-                          ? 'bg-[#00F5D4] text-[#070B14]'
-                          : 'border border-[#F8FAFC]/20 bg-[#070B14]'
-                      }`}
-                    >
-                      {selected && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                  <div className="flex w-full items-center justify-between gap-1">
+                    <h4 className="font-display truncate text-xs font-extrabold">{deck.name}</h4>
+                    <span className="shrink-0 text-[10px] font-bold text-[#94A3B8]">
+                      {deck.words.length}
                     </span>
                   </div>
+                  <p className="mt-1 truncate text-[10px] text-[#94A3B8]">
+                    {deck.words.slice(0, 2).join(' · ')}
+                  </p>
                 </button>
               );
             })}
-
-            {/* Mixed Deck Option */}
-            <button
-              type="button"
-              onClick={() => {
-                sound.tap();
-                onSelectDeck(MIXED_WORD_DECK_ID);
-              }}
-              className={`w-full rounded-2xl border-2 bg-[#0F172A] p-3.5 text-left transition active:scale-[0.99] ${
-                deckId === MIXED_WORD_DECK_ID
-                  ? 'border-[#00F5D4] shadow-[0_0_18px_rgba(0,229,196,0.14)]'
-                  : 'border-[#F8FAFC]/10 hover:border-[#19D8F2]/35'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FF6B35]/15 text-[#FF6B35]">
-                    <Shuffle className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-display text-base font-extrabold text-[#F8FAFC]">
-                        Mistura Total
-                      </h4>
-                      <span className="rounded-full bg-[#070B14] px-2 py-0.5 text-[10px] font-bold text-[#FF6B35]">
-                        {WORD_DECKS.reduce((acc, d) => acc + d.words.length, 0)} palavras
-                      </span>
-                    </div>
-                    <p className="mt-0.5 truncate text-xs text-[#F8FAFC]/65">
-                      Todos os baralhos misturados para energia máxima
-                    </p>
-                  </div>
-                </div>
-                <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                    deckId === MIXED_WORD_DECK_ID
-                      ? 'bg-[#00F5D4] text-[#070B14]'
-                      : 'border border-[#F8FAFC]/20 bg-[#070B14]'
-                  }`}
-                >
-                  {deckId === MIXED_WORD_DECK_ID && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-                </span>
-              </div>
-            </button>
           </div>
         </section>
       </div>
 
       {/* Fixed Bottom Pill CTA */}
-      <div className="fixed bottom-0 left-0 right-0 z-20 border-t border-white/8 bg-[#070B14]/92 px-4 pt-3 pb-safe backdrop-blur-xl">
-        <div className="mx-auto max-w-lg">
+      <div className="fixed bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-[#070B14] via-[#070B14]/95 to-transparent px-4 pt-4 pb-safe">
+        <div className="mx-auto max-w-[440px]">
           <button
             type="button"
             onClick={onStart}
-            className="flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-full bg-[#00F5D4] px-6 font-display text-base font-extrabold text-[#070B14] shadow-[0_8px_28px_-4px_rgba(0,245,212,0.42)] transition active:scale-[0.98]"
+            className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#00F5D4] px-6 font-display text-base font-extrabold text-[#070B14] shadow-[0_8px_28px_-4px_rgba(0,245,212,0.42)] transition active:scale-[0.98]"
           >
-            <Sparkles className="h-5 w-5" />
-            Começar Ronda (30s)
-            <Play className="h-4 w-4 fill-current" />
+            <Play className="h-5 w-5 fill-current" />
+            <span>Começar Ronda (30s)</span>
           </button>
+          <p className="mt-2 text-center font-display text-[10px] font-extrabold uppercase tracking-widest text-[#94A3B8]">
+            Sem repetir palavras · Baralho completo termina o jogo
+          </p>
         </div>
       </div>
     </div>

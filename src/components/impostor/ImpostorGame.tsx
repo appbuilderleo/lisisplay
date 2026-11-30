@@ -25,6 +25,7 @@ export function ImpostorGame({ onActiveChange }: ImpostorGameProps) {
     deckId: RANDOM_IMPOSTOR_DECK_ID,
     impostorCount: 1,
     showCategoryToImpostor: true,
+    debateSeconds: 180,
   }));
 
   const [sanitizedPlayers, setSanitizedPlayers] = useState<ImpostorPlayer[]>(config.players);
@@ -140,6 +141,7 @@ export function ImpostorGame({ onActiveChange }: ImpostorGameProps) {
       <ImpostorDebate
         players={sanitizedPlayers}
         match={match}
+        initialSeconds={config.debateSeconds}
         onGoToVote={() => setPhase('vote')}
       />
     );

@@ -56,7 +56,12 @@ export function Header({
                     {title}
                   </h1>
                   {subtitle && (
-                    <p className="truncate text-xs font-semibold text-[#00F5D4]">{subtitle}</p>
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00FFA3]" />
+                      <p className="truncate font-display text-[10px] font-extrabold uppercase tracking-wider text-[#00F5D4]">
+                        {subtitle}
+                      </p>
+                    </div>
                   )}
                 </>
               ) : (
