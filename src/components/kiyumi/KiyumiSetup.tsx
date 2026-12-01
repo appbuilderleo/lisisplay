@@ -182,7 +182,7 @@ export function KiyumiSetup({
                 Modo Descreve
               </h3>
               <p className="mt-1 text-[11px] leading-snug text-[#94A3B8]">
-                Explica por voz sem dizer palavras do ecrã.
+                Lê apenas a descrição da carta para os outros adivinharem.
               </p>
             </button>
           </div>

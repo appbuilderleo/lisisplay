@@ -7,8 +7,10 @@ import {
   Play,
   SkipForward,
   User,
+  Volume2,
 } from 'lucide-react';
 import { KiyumiMode, KiyumiRoundWord } from '../../types';
+import { getWordDescription } from '../../data/wordDescriptions';
 import { sound } from '../../lib/audio';
 import { getSyneFitStyle } from '../../lib/textFit';
 import { useWakeLock } from '../../hooks/useWakeLock';
@@ -130,6 +132,7 @@ export function KiyumiPlay({
 
   const progress = Math.max(0, timeLeft / ROUND_SECONDS);
   const wordFitStyle = getSyneFitStyle(currentWord);
+  const wordDescription = getWordDescription(currentWord);
 
   return (
     <div className="fixed inset-0 z-30 overflow-y-auto bg-[#070B14]">
@@ -230,8 +233,8 @@ export function KiyumiPlay({
               </span>
             </div>
 
-            {/* Inside Card Main Word */}
-            <div className="my-auto flex w-full min-w-0 flex-col items-center justify-center px-1 py-4">
+            {/* Inside Card Main Word + Description */}
+            <div className="my-auto flex w-full min-w-0 flex-col items-center justify-center gap-4 px-1 py-3">
               {paused ? (
                 <div className="space-y-4">
                   <p className="font-display text-3xl font-extrabold text-[#00F5D4]">EM PAUSA</p>
@@ -270,13 +273,30 @@ export function KiyumiPlay({
                   <p className="text-xs text-[#00F5D4]">Toca na carta para revelar</p>
                 </div>
               ) : (
-                <h2
-                  key={currentWord}
-                  style={wordFitStyle}
-                  className="animate-pop-in font-display w-full max-w-full break-words [overflow-wrap:anywhere] hyphens-auto font-extrabold leading-[1.15] tracking-tight text-[#F8FAFC]"
-                >
-                  {currentWord}
-                </h2>
+                <div key={currentWord} className="animate-pop-in flex w-full min-w-0 flex-col items-center gap-4">
+                  <div className="flex w-full min-w-0 flex-col items-center gap-1.5">
+                    <span className="inline-flex items-center rounded-full bg-[#FF6B35]/15 px-3 py-0.5 font-display text-[10px] font-extrabold uppercase tracking-widest text-[#FF6B35]">
+                      Palavra Secreta · Não Dizer
+                    </span>
+                    <h2
+                      style={wordFitStyle}
+                      className="font-display w-full max-w-full break-words [overflow-wrap:anywhere] hyphens-auto font-extrabold leading-[1.12] tracking-tight text-[#F8FAFC]"
+                    >
+                      {currentWord}
+                    </h2>
+                  </div>
+
+                  {/* Description Box: Read aloud so others guess the word */}
+                  <div className="w-full rounded-2xl border border-[#00F5D4]/30 bg-[#070B14]/80 px-4 py-3.5 text-center shadow-inner">
+                    <div className="mb-1.5 inline-flex items-center gap-1.5 font-display text-[10px] font-extrabold uppercase tracking-widest text-[#00F5D4]">
+                      <Volume2 className="h-3.5 w-3.5" />
+                      <span>Descrição · Lê apenas isto</span>
+                    </div>
+                    <p className="break-words text-sm font-medium leading-relaxed text-[#E2E8F0] sm:text-base">
+                      {wordDescription}
+                    </p>
+                  </div>
+                </div>
               )}
             </div>
 
@@ -286,15 +306,13 @@ export function KiyumiPlay({
                 'Cronómetro parado'
               ) : mode === 'mimica' ? (
                 <>
-                  Representa em pé com gestos ·{' '}
+                  Lê a descrição ou faz mímica sem dizer a palavra ·{' '}
                   <span className="text-[#00F5D4]">Toca na carta para esconder</span>
                 </>
               ) : (
                 <>
-                  Explica por voz —{' '}
-                  <strong className="text-[#FF6B35]">
-                    proibido dizer palavras escritas no ecrã!
-                  </strong>
+                  Lê apenas a <strong className="text-[#00F5D4]">descrição</strong> em voz alta —{' '}
+                  <strong className="text-[#FF6B35]">nunca digas a palavra!</strong>
                 </>
               )}
             </div>

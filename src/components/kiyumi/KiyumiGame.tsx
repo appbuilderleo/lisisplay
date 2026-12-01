@@ -156,8 +156,8 @@ export function KiyumiGame({ onRequestConfirm }: KiyumiGameProps) {
         title={`Kiyumi · ${mode === 'mimica' ? 'Mímica / Palco' : 'Modo Descreve'}`}
         instruction={
           mode === 'mimica'
-            ? 'Só tu olhas para a palavra! Prepara-te para representar em pé com gestos.'
-            : 'Prepara-te! Explica a palavra por voz sem dizer nada escrito no ecrã.'
+            ? 'Só tu olhas para a carta! Representa com gestos ou lê apenas a descrição.'
+            : 'Prepara-te! Lê apenas a descrição em voz alta para o grupo adivinhar a palavra.'
         }
         onComplete={handleCountdownComplete}
         onCancel={() => setPhase('setup')}
