@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { GameId } from '../../types';
 import { sound } from '../../lib/audio';
+import { ALL_UNIQUE_WORDS_COUNT, WORD_DECKS } from '../../data/decks';
 
 interface HubScreenProps {
   favorites: GameId[];
@@ -67,7 +68,7 @@ const CATALOG: GameCatalogItem[] = [
     difficulty: 'Energético',
     players: '2+ jog.',
     duration: '30s / ronda',
-    footerMeta: '80 palavras nossas',
+    footerMeta: `${ALL_UNIQUE_WORDS_COUNT} palavras · ${WORD_DECKS.length} categorias`,
     categories: ['mimica', 'rapidos'],
     accentText: 'text-[#FF6B35]',
     icon: Flame,

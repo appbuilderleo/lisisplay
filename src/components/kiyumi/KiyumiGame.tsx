@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { getDeckWords, WORD_DECKS } from '../../data/decks';
+import { getDeckWords, MIXED_WORD_DECK_ID } from '../../data/decks';
 import { KiyumiMode, KiyumiRoundRecord, KiyumiRoundWord } from '../../types';
 import { shuffleArray } from '../../lib/shuffle';
 import { sound } from '../../lib/audio';
@@ -22,18 +22,18 @@ interface KiyumiGameProps {
 export function KiyumiGame({ onRequestConfirm }: KiyumiGameProps) {
   const [phase, setPhase] = useState<KiyumiPhase>('setup');
   const [mode, setMode] = useState<KiyumiMode>('mimica');
-  const [deckId, setDeckId] = useState<string>(WORD_DECKS[0].id);
+  const [deckId, setDeckId] = useState<string>(MIXED_WORD_DECK_ID);
   const [history, setHistory] = useState<KiyumiRoundRecord[]>([]);
   const [activeInitial, setActiveInitial] = useState<{ word: string; remaining: number } | null>(
     null,
   );
   const [remainingWords, setRemainingWords] = useState<number>(() =>
-    getDeckWords(WORD_DECKS[0].id).words.length,
+    getDeckWords(MIXED_WORD_DECK_ID).words.length,
   );
 
   // Pool de palavras sem repetição: quando chega a 0, o jogo termina e mostra a pontuação
   const poolRef = useRef<{ deckId: string; queue: string[]; initialized: boolean }>({
-    deckId: WORD_DECKS[0].id,
+    deckId: MIXED_WORD_DECK_ID,
     queue: [],
     initialized: false,
   });

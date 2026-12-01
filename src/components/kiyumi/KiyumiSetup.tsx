@@ -10,7 +10,7 @@ import {
   Timer,
   User,
 } from 'lucide-react';
-import { MIXED_WORD_DECK_ID, WORD_DECKS } from '../../data/decks';
+import { ALL_UNIQUE_WORDS_COUNT, MIXED_WORD_DECK_ID, WORD_DECKS } from '../../data/decks';
 import { KiyumiMode } from '../../types';
 import { sound } from '../../lib/audio';
 
@@ -194,26 +194,63 @@ export function KiyumiSetup({
             <div className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-[#00F5D4]" />
               <span className="font-display text-xs font-extrabold text-[#F8FAFC]">
-                2. Baralho Moçambicano
+                2. Categoria de Palavras
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                sound.tap();
-                onSelectDeck(MIXED_WORD_DECK_ID);
-              }}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-display text-[10px] font-extrabold uppercase transition ${
-                deckId === MIXED_WORD_DECK_ID
-                  ? 'bg-[#FF6B35] text-[#070B14]'
-                  : 'bg-[#1B2029] text-[#FF6B35]'
-              }`}
-            >
-              <Shuffle className="h-3 w-3" />
-              Mistura (80)
-            </button>
+            <span className="font-display text-[10px] font-extrabold uppercase text-[#19D8F2]">
+              {ALL_UNIQUE_WORDS_COUNT} Palavras
+            </span>
           </div>
 
+          {/* Featured Category: Todas as Palavras (Sem Filtro) */}
+          <button
+            type="button"
+            onClick={() => {
+              sound.tap();
+              onSelectDeck(MIXED_WORD_DECK_ID);
+            }}
+            className={`mb-2.5 flex w-full items-center justify-between gap-3 rounded-2xl p-3.5 text-left transition active:scale-[0.99] ${
+              deckId === MIXED_WORD_DECK_ID
+                ? 'bg-[#31353F] ring-2 ring-[#00F5D4] shadow-[0_0_20px_rgba(0,245,212,0.16)]'
+                : 'bg-[#1B2029] hover:bg-[#262A34]'
+            }`}
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                  deckId === MIXED_WORD_DECK_ID
+                    ? 'bg-[#00F5D4] text-[#070B14]'
+                    : 'bg-[#070B14] text-[#FF6B35]'
+                }`}
+              >
+                <Shuffle className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="font-display text-sm font-extrabold text-[#F8FAFC]">
+                    Todas as Palavras
+                  </h4>
+                  <span className="rounded-full bg-[#FF6B35]/20 px-2 py-0.5 font-display text-[10px] font-extrabold text-[#FF6B35]">
+                    Sem Filtro · {ALL_UNIQUE_WORDS_COUNT}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11px] text-[#B9CAC4]">
+                  Joga com todas as categorias misturadas sem repetição!
+                </p>
+              </div>
+            </div>
+            <span
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                deckId === MIXED_WORD_DECK_ID
+                  ? 'bg-[#00F5D4] text-[#070B14]'
+                  : 'border border-white/15 bg-[#070B14]'
+              }`}
+            >
+              {deckId === MIXED_WORD_DECK_ID && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+            </span>
+          </button>
+
+          {/* 6 Organized Categories Grid */}
           <div className="grid grid-cols-2 gap-2">
             {WORD_DECKS.map((deck) => {
               const selected = deckId === deck.id;
@@ -225,15 +262,15 @@ export function KiyumiSetup({
                     sound.tap();
                     onSelectDeck(deck.id);
                   }}
-                  className={`flex min-h-[60px] flex-col justify-between rounded-2xl p-3 text-left transition active:scale-[0.98] ${
+                  className={`flex min-h-[64px] flex-col justify-between rounded-2xl p-3 text-left transition active:scale-[0.98] ${
                     selected
-                      ? 'bg-[#31353F] text-[#00F5D4] ring-1 ring-[#00F5D4]/60'
+                      ? 'bg-[#31353F] text-[#00F5D4] ring-1 ring-[#00F5D4]/65'
                       : 'bg-[#1B2029] text-[#F8FAFC] hover:bg-[#262A34]'
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-1">
                     <h4 className="font-display truncate text-xs font-extrabold">{deck.name}</h4>
-                    <span className="shrink-0 text-[10px] font-bold text-[#94A3B8]">
+                    <span className="shrink-0 rounded-full bg-[#070B14] px-1.5 py-0.5 text-[10px] font-bold text-[#19D8F2]">
                       {deck.words.length}
                     </span>
                   </div>

@@ -13,12 +13,12 @@ export function getSyneFitStyle(text: string): CSSProperties {
   const longestToken = tokens.reduce((max, t) => Math.max(max, t.length), 0);
   const totalLength = trimmed.length;
 
-  // Priorizar a maior palavra indivisível (evita corte lateral na Syne 800)
-  if (longestToken >= 14) {
-    return { fontSize: 'clamp(1.25rem, 6.2vw, 2.6rem)' };
+  // Priorizar a maior palavra indivisível e frases longas (evita corte lateral/vertical na Syne 800)
+  if (longestToken >= 14 || totalLength >= 34) {
+    return { fontSize: 'clamp(1.15rem, 5.4vw, 2.25rem)' };
   }
-  if (longestToken >= 12) {
-    return { fontSize: 'clamp(1.4rem, 7vw, 2.85rem)' };
+  if (longestToken >= 12 || totalLength >= 26) {
+    return { fontSize: 'clamp(1.35rem, 6.4vw, 2.65rem)' };
   }
   if (longestToken >= 10) {
     return { fontSize: 'clamp(1.65rem, 8vw, 3.2rem)' };
